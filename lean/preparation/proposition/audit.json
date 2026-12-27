@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The gap between two and three is empty, and the empty set stays empty.",
+      "clause": "set",
+      "conclusion": "The filter retains precisely the qualifying original elements of the same round.",
+      "definitions": "A Finset has no repetitions, so excluding one value excludes the entire corresponding member.",
+      "dependencies": "Lean's finite-set representation implements membership without multiplicity.",
+      "hypotheses": "Every member of the source domain is greater than one; both generated input sets satisfy this.",
+      "nonvacuity": "The source pair at 1327 and 1361 has thirty-three inputs and two survivors.",
+      "quantifiers": "The operator acts on an arbitrary finite natural set, and the target gives it prime-gap subsets.",
+      "scope_and_credit": "The opening definition specifies a finite set of integers greater than one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton greater than one fails its test since removal leaves the empty set.",
+      "clause": "erase",
+      "conclusion": "The exact Lean characterization is that each prime power needs another multiple in the same set.",
+      "definitions": "Erase removes that candidate from the least common multiple before testing divisibility.",
+      "dependencies": "Finite LCM, divisibility and natural prime factorizations support the separate characterization.",
+      "hypotheses": "The candidates in both rounds are positive; a positive prime power has a distinct witness when the test passes.",
+      "nonvacuity": "At 1330 and 1360 the second tests fail in both directions, as Lean verifies.",
+      "quantifiers": "For each candidate the divisibility test uses every other member of its current input.",
+      "scope_and_credit": "The displayed operator uses the same erased-set test in each round.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty input and any singleton above one have empty first image.",
+      "clause": "empty",
+      "conclusion": "The Lean finite LCM has value one on the empty set.",
+      "definitions": "The neutral least common multiple is the unit natural one.",
+      "dependencies": "Mathlib's Finset.lcm_empty is the exact needed identity.",
+      "hypotheses": "This convention does not supply retention of a candidate greater than one.",
+      "nonvacuity": "The gap from three to five consists only of four, which cannot divide one.",
+      "quantifiers": "The empty-family convention applies whenever an erasure is empty in either round.",
+      "scope_and_credit": "The first revision states this convention immediately after the operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacent endpoints two and three give an empty interval.",
+      "clause": "gap",
+      "conclusion": "The target applies to every gap, including small or empty gaps.",
+      "definitions": "Both endpoints are prime, the lower endpoint precedes the upper, and there is no interior prime.",
+      "dependencies": "Natural primality and strict order express the source's successive prime indices.",
+      "hypotheses": "The consecutive condition is an implication controlling every strictly interior candidate.",
+      "nonvacuity": "Lean independently checks adjacency of 1327 and 1361.",
+      "quantifiers": "The outer quantifier covers every ordered pair of consecutive natural primes.",
+      "scope_and_credit": "The fixed conjecture says the two primes are consecutive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent integer endpoints give the empty set, while endpoints differing by two give a singleton.",
+      "clause": "interval",
+      "conclusion": "The input coincides with the explicitly enumerated consecutive composite block.",
+      "definitions": "Finset.Ioo excludes both bounds and includes all intermediate integers.",
+      "dependencies": "The finite open-interval construction has exactly the finite membership test used in the proof.",
+      "hypotheses": "An interior integer is above one and cannot be prime by the endpoint hypothesis.",
+      "nonvacuity": "The worked example has the complete interval from 1328 through 1360.",
+      "quantifiers": "The interval contains every natural number strictly between the two primes.",
+      "scope_and_credit": "The display after the conjecture labels this set using both endpoint shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the first image is empty or a singleton above one, the second image is empty.",
+      "clause": "rounds",
+      "conclusion": "The Lean nesting encodes exactly two simultaneous filter applications.",
+      "definitions": "The inner output becomes the fixed entire input for the outer application.",
+      "dependencies": "The exact frozen filter and its separate prime-power characterization preserve round semantics.",
+      "hypotheses": "Within a round the divisibility tests do not sequentially remove earlier failures.",
+      "nonvacuity": "The checked example has two first survivors and an empty second image.",
+      "quantifiers": "The universal conclusion is that the second image is empty for every consecutive pair.",
+      "scope_and_credit": "The boxed equality is the conjecture; the billion bound is reported only for the finite computation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "441255dd25d668a79d3a8dc50776707232c89aad5f53c33dfdb4c46217467b57",
+  "repository": "lean4human/L4H-20261227-120947-1B7A-MaximkaPrimeGapLcmConjecture",
+  "reviewer_operation": "site-review-qopbgcafpzFPLPWl6FS76gz77zoD_LpP5dejiLPe9Xo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses capture the domain of the operator, erasure, empty least common multiple, consecutive prime endpoints, the finite open interval, and two successive applications. They preserve the source quantifier. The example and finite computation are accounted for by separate checked points and do not restrict the proposed general target.",
+  "source_digest": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
+  "target_id": "proposition"
+}
