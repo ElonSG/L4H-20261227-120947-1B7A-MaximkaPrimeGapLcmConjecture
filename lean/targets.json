@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a",
-      "source": {
-        "revision": "e0cac31e7b39f49a5e4592604ab6f727b38339a4",
-        "path": "README.md",
-        "sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
-        "authors": [
-          "MaximkaRpeka123"
-        ],
-        "locator": "MaximkaRpeka123, MathOverflow 519996, first revision, December 25, 2026, Conjecture, from the operator definition through the boxed equality, asked again in the last paragraph.",
-        "prior_credit": "MaximkaRpeka123 asked the question on MathOverflow on December 25, 2026. In a reply the next day, jwimberley described the test in terms of the second largest exponent of each prime, counting ties. The reply leaves the two-round conjecture open."
-      },
       "reading": {
         "en": {
           "statement": "For a finite set $A$ of integers greater than $1$, put $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ Every test in a round uses the same input set $A$. For consecutive primes $p<q$, write $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$.\n\nIs it true for every pair of consecutive primes $p<q$ that $$T(T(G(p,q)))=\\varnothing?$$",
@@ -35,7 +23,43 @@
           "title": "素数间隔内的两轮最小公倍数筛选",
           "value": "问题要求给出对所有素数间隔都有效的两轮界，包括含有许多合数的间隔。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Include the empty interval from 2 to 3 and the singleton from 3 to 5. The empty LCM is one.",
+        "correspondence": {
+          "conclusion": "The second image of the entire open interval is empty.",
+          "correspondence": "In increasing order, adjacent primes give exactly the indexed pairs in the post. Finset.Ioo omits the two endpoints. Finset.erase removes the element being tested and Finset.lcm id takes the least common multiple of the rest, returning one on the empty set. The outer filter sees the whole first image. The example spells out both images separately.",
+          "definitions": "The two primes are natural numbers with no prime strictly between them. Each element of the intervening finite set exceeds one. Filtering only removes elements.",
+          "hypotheses": "Take any two consecutive primes.",
+          "reviewer": "site-review-qopbgcafpzFPLPWl6FS76gz77zoD_LpP5dejiLPe9Xo",
+          "scope": "Include the empty interval from 2 to 3 and the singleton from 3 to 5. The empty LCM is one.",
+          "source_statement": "For a finite set $A$ of integers greater than $1$, put $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ Every test in a round uses the same input set $A$. For consecutive primes $p<q$, write $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$.\n\nIs it true for every pair of consecutive primes $p<q$ that $$T(T(G(p,q)))=\\varnothing?$$"
+        },
+        "dependencies": "Natural primes, finite open intervals, finite sets, divisibility and finite least common multiples.",
+        "domains": "The two primes are natural numbers with no prime strictly between them. Each element of the intervening finite set exceeds one. Filtering only removes elements.",
+        "evidence": {
+          "audit_sha256": "38a7e2a7448b50b0bb8034ac2f048cc9aa8af2ec2a0de9eb8ecabc6ff83c4987",
+          "owner_pull_request": 1,
+          "proposal_sha256": "441255dd25d668a79d3a8dc50776707232c89aad5f53c33dfdb4c46217467b57"
+        },
+        "nonvacuity": "The prime pair 1327 and 1361 supplies an interval with 33 integers and two first-round survivors. It is also within the stated computational range.",
+        "preparer": "site-publication-e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+        "reviewer": "site-review-qopbgcafpzFPLPWl6FS76gz77zoD_LpP5dejiLPe9Xo",
+        "source_sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
+        "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a"
+      },
+      "source": {
+        "authors": [
+          "MaximkaRpeka123"
+        ],
+        "locator": "MaximkaRpeka123, MathOverflow 519996, first revision, December 25, 2026, Conjecture, from the operator definition through the boxed equality, asked again in the last paragraph.",
+        "path": "README.md",
+        "prior_credit": "MaximkaRpeka123 asked the question on MathOverflow on December 25, 2026. In a reply the next day, jwimberley described the test in terms of the second largest exponent of each prime, counting ties. The reply leaves the two-round conjecture open.",
+        "revision": "e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+        "sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857"
+      },
+      "state": "ready",
+      "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a"
     }
   }
 }
