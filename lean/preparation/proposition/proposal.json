@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite set of integers greater than",
+      "id": "set",
+      "lean_fragment": "A : Finset ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})",
+      "id": "erase",
+      "lean_fragment": "a ∣ (A.erase a).lcm id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{lcm}(\\varnothing)=1",
+      "id": "empty",
+      "lean_fragment": "(A.erase a).lcm id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two consecutive primes",
+      "id": "gap",
+      "lean_fragment": "Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ ∀ r : ℕ, p < r → r < q → ¬ Nat.Prime r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_n+1,p_n+2,\\ldots,p_{n+1}-1",
+      "id": "interval",
+      "lean_fragment": "Finset.Ioo p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T^2(A_n)=\\varnothing",
+      "id": "rounds",
+      "lean_fragment": "gapFilter (gapFilter (Finset.Ioo p q)) = ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a uniform two-round bound even in gaps with many composite integers.",
+      "credit": "MaximkaRpeka123 asked the question on MathOverflow on December 25, 2026. In a reply the next day, jwimberley described the test in terms of the second largest exponent of each prime, counting ties. The reply leaves the two-round conjecture open.",
+      "motivation": "A number can divide the least common multiple of its neighbors in a prime gap. Can it still do so when only those passing the first test remain?",
+      "statement": "For a finite set $A$ of integers greater than $1$, put $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ Every test in a round uses the same input set $A$. For consecutive primes $p<q$, write $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$.\n\nIs it true for every pair of consecutive primes $p<q$ that $$T(T(G(p,q)))=\\varnothing?$$",
+      "title": "Two rounds of the LCM filter in prime gaps"
+    },
+    "zh": {
+      "contribution": "问题要求给出对所有素数间隔都有效的两轮界，包括含有许多合数的间隔。",
+      "credit": "MaximkaRpeka123 于 2026 年 12 月 25 日在 MathOverflow 提出猜想。次日，jwimberley 在回答中用每个素因子的第二大指数描述筛选条件，相同的指数按出现次数计入。该回答没有解决两轮筛选的猜想。",
+      "motivation": "在相邻素数之间，有些数能整除其余各数的最小公倍数。只留下通过这一轮的数，再筛一次，还能有数留下吗？",
+      "statement": "给定由大于 $1$ 的整数组成的有限集合 $A$，定义 $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ 同一轮中，所有判断都用这一轮开始时的集合 $A$。对相邻素数 $p<q$，记 $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$。\n\n对任意一对相邻素数 $p<q$，是否总有 $$T(T(G(p,q)))=\\varnothing\\,?$$",
+      "title": "素数间隔内的两轮最小公倍数筛选"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-120947-1B7A-MaximkaPrimeGapLcmConjecture",
+  "review_scope": {
+    "boundary_cases": "Include the empty interval from 2 to 3 and the singleton from 3 to 5. The empty LCM is one.",
+    "correspondence": {
+      "conclusion": "The second image of the entire open interval is empty.",
+      "correspondence": "In increasing order, adjacent primes give exactly the indexed pairs in the post. Finset.Ioo omits the two endpoints. Finset.erase removes the element being tested and Finset.lcm id takes the least common multiple of the rest, returning one on the empty set. The outer filter sees the whole first image. The example spells out both images separately.",
+      "definitions": "The two primes are natural numbers with no prime strictly between them. Each element of the intervening finite set exceeds one. Filtering only removes elements.",
+      "hypotheses": "Take any two consecutive primes.",
+      "reviewer": "site-review-qopbgcafpzFPLPWl6FS76gz77zoD_LpP5dejiLPe9Xo",
+      "scope": "Include the empty interval from 2 to 3 and the singleton from 3 to 5. The empty LCM is one.",
+      "source_statement": "For a finite set $A$ of integers greater than $1$, put $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ Every test in a round uses the same input set $A$. For consecutive primes $p<q$, write $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$.\n\nIs it true for every pair of consecutive primes $p<q$ that $$T(T(G(p,q)))=\\varnothing?$$"
+    },
+    "dependencies": "Natural primes, finite open intervals, finite sets, divisibility and finite least common multiples.",
+    "domains": "The two primes are natural numbers with no prime strictly between them. Each element of the intervening finite set exceeds one. Filtering only removes elements.",
+    "nonvacuity": "The prime pair 1327 and 1361 supplies an interval with 33 integers and two first-round survivors. It is also within the stated computational range.",
+    "preparer": "site-publication-e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+    "reviewer": "site-review-qopbgcafpzFPLPWl6FS76gz77zoD_LpP5dejiLPe9Xo",
+    "source_sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
+    "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "MaximkaRpeka123"
+    ],
+    "locator": "MaximkaRpeka123, MathOverflow 519996, first revision, December 25, 2026, Conjecture, from the operator definition through the boxed equality, asked again in the last paragraph.",
+    "path": "README.md",
+    "prior_credit": "MaximkaRpeka123 asked the question on MathOverflow on December 25, 2026. In a reply the next day, jwimberley described the test in terms of the second largest exponent of each prime, counting ties. The reply leaves the two-round conjecture open.",
+    "revision": "e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+    "sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857"
+  },
+  "source_digest": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
+  "sources": {
+    "README.md": {
+      "sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Algebra.GCDMonoid.Finset\n\ndef gapAdjacent (p q : ℕ) : Prop :=\n  Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ ∀ r : ℕ, p < r → r < q → ¬ Nat.Prime r\n\nnoncomputable def gapFilter (A : Finset ℕ) : Finset ℕ :=\n  A.filter fun a => a ∣ (A.erase a).lcm id\n\ndef wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, gapAdjacent p q → gapFilter (gapFilter (Finset.Ioo p q)) = ∅\n",
+    "state": "preparing",
+    "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a"
+  },
+  "target_id": "proposition"
+}
