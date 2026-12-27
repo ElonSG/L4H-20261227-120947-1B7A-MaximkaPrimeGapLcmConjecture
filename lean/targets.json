@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-120947-1B7A-MaximkaPrimeGapLcmConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c221a82d203b31593dc7b08a80890b7c7f282b0c7cd44d08079b2c2d204acd1a",
+      "source": {
+        "revision": "e0cac31e7b39f49a5e4592604ab6f727b38339a4",
+        "path": "README.md",
+        "sha256": "274c81c0713396a06b61300fd06db64c29594b00ae5139f101aecccb34cb4857",
+        "authors": [
+          "MaximkaRpeka123"
+        ],
+        "locator": "MaximkaRpeka123, MathOverflow 519996, first revision, December 25, 2026, Conjecture, from the operator definition through the boxed equality, asked again in the last paragraph.",
+        "prior_credit": "MaximkaRpeka123 asked the question on MathOverflow on December 25, 2026. In a reply the next day, jwimberley described the test in terms of the second largest exponent of each prime, counting ties. The reply leaves the two-round conjecture open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite set $A$ of integers greater than $1$, put $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ Every test in a round uses the same input set $A$. For consecutive primes $p<q$, write $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$.\n\nIs it true for every pair of consecutive primes $p<q$ that $$T(T(G(p,q)))=\\varnothing?$$",
+          "title": "Two rounds of the LCM filter in prime gaps",
+          "value": "The question asks for a uniform two-round bound even in gaps with many composite integers."
+        },
+        "zh": {
+          "statement": "给定由大于 $1$ 的整数组成的有限集合 $A$，定义 $$T(A)=\\{a\\in A:a\\mid\\operatorname{lcm}(A\\setminus\\{a\\})\\},\\qquad \\operatorname{lcm}(\\varnothing)=1.$$ 同一轮中，所有判断都用这一轮开始时的集合 $A$。对相邻素数 $p<q$，记 $G(p,q)=\\{m\\in\\mathbb N:p<m<q\\}$。\n\n对任意一对相邻素数 $p<q$，是否总有 $$T(T(G(p,q)))=\\varnothing\\,?$$",
+          "title": "素数间隔内的两轮最小公倍数筛选",
+          "value": "问题要求给出对所有素数间隔都有效的两轮界，包括含有许多合数的间隔。"
+        }
+      }
+    }
+  }
 }
